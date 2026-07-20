@@ -1,0 +1,22 @@
+error[E0080]: evaluation panicked: BoundedVec requires MIN <= MAX
+ --> $RUST/core/src/panic.rs
+  |
+  |         $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `validatable::boundedvec::AssertMinLeMax::<5, 2>::OK` failed here
+  |
+ ::: src/boundedvec.rs
+  |
+  |     const OK: () = assert!(MIN <= MAX, "BoundedVec requires MIN <= MAX");
+  |                    ----------------------------------------------------- in this macro invocation
+
+note: erroneous constant encountered
+ --> src/boundedvec.rs
+  |
+  |         let () = AssertMinLeMax::<MIN, MAX>::OK;
+  |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: the above error was encountered while instantiating `fn <BoundedVec<u8, 5, 2> as serde_core::de::Deserialize<'_>>::deserialize::<&mut Deserializer<StrRead<'_>>>`
+ --> $CARGO/serde_json-$VERSION/src/de.rs
+  |
+  |     let value = tri!(de::Deserialize::deserialize(&mut de));
+  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -1,0 +1,35 @@
+error[E0080]: evaluation panicked: UnsignedValueMax<MAX>: MAX is outside the range representable by u8
+ --> $RUST/core/src/panic.rs
+  |
+  |         $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `<validatable::UnsignedValueMax<300> as validatable::Validator<u8>>::validate::{constant#0}` failed here
+  |
+ ::: src/validator.rs
+  |
+  | impl_unsigned_value_min_max!(u8);
+  | -------------------------------- in this macro invocation
+  |
+  = note: this error originates in the macro `$crate::panic::panic_2021` which comes from the expansion of the macro `impl_unsigned_value_min_max` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+note: erroneous constant encountered
+ --> src/validator.rs
+  |
+  | /                 const {
+  | |                     assert!(
+  | |                         MAX as u128 <= <$t>::MAX as u128,
+  | |                         concat!(
+... |
+  | |                     );
+  | |                 }
+  | |_________________^
+...
+  |   impl_unsigned_value_min_max!(u8);
+  |   -------------------------------- in this macro invocation
+  |
+  = note: this note originates in the macro `impl_unsigned_value_min_max` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+note: the above error was encountered while instantiating `fn <validatable::UnsignedValueMax<300> as validatable::Validator<u8>>::validate`
+ --> tests/compile_fail/unsigned_value_max_out_of_range.rs:4:13
+  |
+4 |     let _ = <UnsignedValueMax<300> as Validator<u8>>::validate(5);
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

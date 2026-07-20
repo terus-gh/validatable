@@ -1,0 +1,35 @@
+error[E0080]: evaluation panicked: SignedValueMin<MIN>: MIN is outside the range representable by i8
+ --> $RUST/core/src/panic.rs
+  |
+  |         $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `<validatable::SignedValueMin<-200> as validatable::Validator<i8>>::validate::{constant#0}` failed here
+  |
+ ::: src/validator.rs
+  |
+  | impl_signed_value_min_max!(i8);
+  | ------------------------------ in this macro invocation
+  |
+  = note: this error originates in the macro `$crate::panic::panic_2021` which comes from the expansion of the macro `impl_signed_value_min_max` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+note: erroneous constant encountered
+ --> src/validator.rs
+  |
+  | /                 const {
+  | |                     assert!(
+  | |                         MIN as i128 >= <$t>::MIN as i128 && MIN as i128 <= <$t>::MAX as i128,
+  | |                         concat!(
+... |
+  | |                     );
+  | |                 }
+  | |_________________^
+...
+  |   impl_signed_value_min_max!(i8);
+  |   ------------------------------ in this macro invocation
+  |
+  = note: this note originates in the macro `impl_signed_value_min_max` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+note: the above error was encountered while instantiating `fn <validatable::SignedValueMin<-200> as validatable::Validator<i8>>::validate`
+ --> tests/compile_fail/signed_value_min_out_of_range.rs:4:13
+  |
+4 |     let _ = <SignedValueMin<-200> as Validator<i8>>::validate(5);
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

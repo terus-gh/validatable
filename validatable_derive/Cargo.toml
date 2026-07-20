@@ -1,0 +1,23 @@
+[package]
+name = "validatable_derive"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Derive macro for the validatable crate"
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+documentation = "https://docs.rs/validatable_derive"
+keywords = ["derive", "macro", "validation"]
+categories = ["development-tools::procedural-macro-helpers", "rust-patterns"]
+
+[lib]
+proc-macro = true
+doctest = false
+
+[dependencies]
+syn = { version = "2.0.100", features = ["extra-traits"] }
+quote = "1.0.40"
+proc-macro2 = "1.0.94"
+proc-macro-crate = "3.5.0"

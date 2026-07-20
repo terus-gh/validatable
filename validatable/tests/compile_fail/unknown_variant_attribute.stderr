@@ -1,0 +1,5 @@
+error: #[validatable(..)] attributes are not supported on enum variants; move field-level attributes like #[validatable(default = ...)] onto the fields inside the variant
+ --> tests/compile_fail/unknown_variant_attribute.rs:5:5
+  |
+5 |     #[validatable(default = 9)]
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^

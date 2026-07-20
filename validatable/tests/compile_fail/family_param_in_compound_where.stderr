@@ -1,0 +1,5 @@
+error: family parameter `F` cannot appear in a where-clause bound other than a direct `F: FieldFamily` bound; move this bound onto the field type instead
+ --> tests/compile_fail/family_param_in_compound_where.rs:6:5
+  |
+6 |     Field<F, u8>: Clone,
+  |     ^^^^^^^^^^^^^^^^^^^

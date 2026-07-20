@@ -1,0 +1,18 @@
+error[E0119]: conflicting implementations of trait `Default` for type `Item<Form>`
+ --> tests/compile_fail/redundant_default_derive.rs:3:23
+  |
+3 | #[derive(Validatable, Default, PartialEq, Clone, Debug)]
+  |          -----------  ^^^^^^^ conflicting implementation for `Item<Form>`
+  |          |
+  |          first implementation here
+  |
+  = note: upstream crates may add a new impl of trait `std::default::Default` for type `validatable::Form` in future versions
+
+error[E0277]: the trait bound `<F as validatable::FieldFamily>::Type<u32, Edit<String>, String>: Default` is not satisfied
+ --> tests/compile_fail/redundant_default_derive.rs:5:5
+  |
+3 | #[derive(Validatable, Default, PartialEq, Clone, Debug)]
+  |                       ------- in this derive macro expansion
+4 | struct Item<F: FieldFamily> {
+5 |     count: Field<F, u32>,
+  |     ^^^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `<F as validatable::FieldFamily>::Type<u32, Edit<String>, String>`

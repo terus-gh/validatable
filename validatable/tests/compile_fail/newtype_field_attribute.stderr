@@ -1,0 +1,5 @@
+error: #[validatable(..)] attributes are not supported on newtype-mode fields; #[validatable(default = ...)] only applies to fields of types with a FieldFamily parameter
+ --> tests/compile_fail/newtype_field_attribute.rs:4:15
+  |
+4 | struct UserId(#[validatable(default = 1)] Validated<u64, Trim, UnsignedValueMin<0>>);
+  |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^

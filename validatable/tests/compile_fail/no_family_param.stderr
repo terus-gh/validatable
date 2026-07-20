@@ -1,0 +1,7 @@
+error: derive(Validatable) supports two modes: a type with a type family parameter (like <F: FieldFamily>) in generics, or a single-field tuple struct (newtype mode); this type matches neither
+ --> tests/compile_fail/no_family_param.rs:3:10
+  |
+3 | #[derive(Validatable)]
+  |          ^^^^^^^^^^^
+  |
+  = note: this error originates in the derive macro `Validatable` (in Nightly builds, run with -Z macro-backtrace for more info)

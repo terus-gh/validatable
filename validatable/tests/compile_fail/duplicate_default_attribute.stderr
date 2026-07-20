@@ -1,0 +1,5 @@
+error: duplicate #[validatable(default = ...)] attribute
+ --> tests/compile_fail/duplicate_default_attribute.rs:6:5
+  |
+6 |     #[validatable(default = 2)]
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -1,0 +1,5 @@
+error: unknown #[validatable(..)] attribute; expected #[validatable(custom_validate)]
+ --> tests/compile_fail/unknown_type_attribute.rs:4:1
+  |
+4 | #[validatable(unknown)]
+  | ^^^^^^^^^^^^^^^^^^^^^^^

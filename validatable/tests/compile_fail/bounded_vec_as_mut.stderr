@@ -1,0 +1,10 @@
+error[E0308]: mismatched types
+ --> tests/compile_fail/bounded_vec_as_mut.rs:5:27
+  |
+5 |     let _: &mut Vec<u8> = v.as_mut();
+  |            ------------   ^^^^^^^^^^ expected `&mut Vec<u8>`, found `&mut [u8]`
+  |            |
+  |            expected due to this
+  |
+  = note: expected mutable reference `&mut Vec<u8>`
+             found mutable reference `&mut [u8]`

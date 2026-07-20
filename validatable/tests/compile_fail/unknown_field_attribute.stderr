@@ -1,0 +1,5 @@
+error: cannot parse #[validatable(..)] attribute; expected #[validatable(default = ...)]
+ --> tests/compile_fail/unknown_field_attribute.rs:5:5
+  |
+5 |     #[validatable(unknown)]
+  |     ^^^^^^^^^^^^^^^^^^^^^^^

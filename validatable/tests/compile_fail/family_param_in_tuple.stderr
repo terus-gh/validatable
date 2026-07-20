@@ -1,0 +1,5 @@
+error: family parameter `F` is used in an unsupported position; it can only appear in path types like `Field<F, ..>`, not in tuples, arrays, references, function pointers, or qualified paths
+ --> tests/compile_fail/family_param_in_tuple.rs:5:13
+  |
+5 |     field1: (Field<F, u8>, bool),
+  |             ^^^^^^^^^^^^^^^^^^^^
